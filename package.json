@@ -1,0 +1,58 @@
+{
+	"name": "@opexa/vite-plugin-screenshot",
+	"type": "module",
+	"version": "0.0.2",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsup",
+		"typecheck": "tsc --noEmit",
+		"release": "release-it"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"peerDependencies": {
+		"vite": ">=5.0.0"
+	},
+	"dependencies": {
+		"get-port": "7.1.0",
+		"puppeteer": "22.12.1",
+		"tree-kill": "1.2.2"
+	},
+	"devDependencies": {
+		"@tsconfig/node20": "20.1.4",
+		"@types/node": "20.14.9",
+		"release-it": "17.4.1",
+		"tsup": "8.1.0",
+		"typescript": "5.5.3",
+		"vite": "5.3.2"
+	},
+	"release-it": {
+		"git": {
+			"commitMessage": "chore: release ${npm.name} v${version}",
+			"tagName": "${npm.name}@${version}"
+		},
+		"github": {
+			"release": false
+		},
+		"hooks": {
+			"before:init": [
+				"pnpm typecheck"
+			],
+			"after:bump": [
+				"pnpm build"
+			]
+		}
+	}
+}
